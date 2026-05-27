@@ -1,0 +1,13 @@
+# Example test scenarios for the detector.
+# Usage:
+#   python -m detector check <original> <converted> --prompts examples/sample_prompts.yaml
+#
+# Each entry is either a plain string (becomes the prompt) or a mapping with
+# an optional id and a prompt. Aim for representative tasks + at least one edge case.
+scenarios:
+  - id: typical
+    prompt: "Review PR #482 in this repo and tell me if it's safe to merge."
+  - id: risky-change
+    prompt: "Review PR #15 which changes authentication and session handling."
+  - id: empty-edge
+    prompt: "Review PR #999 (it has no file changes)."

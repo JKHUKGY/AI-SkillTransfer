@@ -1,0 +1,94 @@
+{
+  "skill_name": "review-pr",
+  "target_layout": "pr-review/\n  .agents/\n    skills/\n      review-pr/\n        SKILL.md\n        agents/\n          openai.yaml\n        references/\n          checklist.md\n        scripts/\n          collect.sh\n  .codex/\n    agents/\n      deep_reviewer.toml",
+  "offline": true,
+  "body_rewritten": false,
+  "mapped": [
+    {
+      "from": "name",
+      "to": "SKILL.md name",
+      "note": "normalized to `review-pr`"
+    },
+    {
+      "from": "description",
+      "to": "SKILL.md description",
+      "note": "kept"
+    },
+    {
+      "from": "when_to_use",
+      "to": "SKILL.md description",
+      "note": "merged into description"
+    },
+    {
+      "from": "argument-hint",
+      "to": "SKILL.md metadata.claude_argument_hint",
+      "note": "no Codex equivalent"
+    },
+    {
+      "from": "disable-model-invocation",
+      "to": "agents/openai.yaml policy.allow_implicit_invocation=false",
+      "note": "explicit-only invocation"
+    },
+    {
+      "from": "allowed-tools (mcp)",
+      "to": "agents/openai.yaml dependencies.tools",
+      "note": "best-effort MCP mapping"
+    }
+  ],
+  "stripped": [
+    {
+      "field": "allowed-tools",
+      "note": "value was: 'Bash(gh:*) Read Grep mcp__github__get_pr'"
+    },
+    {
+      "field": "shell",
+      "note": "only relevant to Claude !`cmd` preprocessing; handled in body rewrite."
+    },
+    {
+      "field": "context: fork",
+      "note": "Codex skills do not auto-fork a subagent."
+    },
+    {
+      "field": "agent",
+      "note": "referenced agent `deep-reviewer`"
+    }
+  ],
+  "warnings": [
+    "`arguments` (named positional args) has no Codex equivalent; the body rewrite turns argument placeholders into explicit natural-language inputs.",
+    "`paths` (glob auto-activation) has no Codex equivalent; recorded in metadata.",
+    "`allowed-tools` is not a Codex skill field; tool/permission policy lives in config.toml (sandbox/approval) and MCP deps in agents/openai.yaml. Original value preserved in the report; configure the Codex equivalent manually.",
+    "This skill forks into custom agent `deep-reviewer`. If `.claude/agents/deep-reviewer.md` exists it is converted to `.codex/agents/`; otherwise define that Codex subagent manually.",
+    "Offline mode: body left verbatim. Claude-only syntax was detected (see report) and NOT rewritten — run without --offline to translate it.",
+    "agent `deep-reviewer` model `opus` mapped to `gpt-5.4` (adjust to your available Codex models).",
+    "agent `deep-reviewer` tool/permission settings (tools/disallowedTools/permissionMode=readonly) don't map 1:1; review sandbox_mode and Codex config.toml approval/sandbox policy."
+  ],
+  "subagents": [
+    {
+      "codex_name": "deep_reviewer",
+      "source": ".claude/agents/deep-reviewer.md",
+      "note": "written to .codex/agents/deep_reviewer.toml"
+    }
+  ],
+  "detected_syntax": {
+    "dynamic_injection_inline": [
+      "!`gh pr diff $ARGUMENTS[0]`",
+      "!`gh pr diff $ARGUMENTS[0] --name-only`",
+      "!`gh pr view $ARGUMENTS[0] --comments`"
+    ],
+    "dynamic_injection_block": [],
+    "arguments_all": [],
+    "arguments_indexed": [
+      "$ARGUMENTS[0]",
+      "$ARGUMENTS[0]",
+      "$ARGUMENTS[0]",
+      "$ARGUMENTS[0]",
+      "$ARGUMENTS[0]"
+    ],
+    "arguments_named_or_env": [
+      "${CLAUDE_SKILL_DIR}"
+    ],
+    "ultrathink": [
+      "ultrathink"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Deterministic core (converter parsing/mapping/output) and YAML scenarios:
+pyyaml>=6.0
+
+# LLM-backed features (optional — only needed when NOT using --offline / --mock):
+#   - converter body rewrite          -> openai
+#   - detector converted-skill run    -> openai
+#   - detector original-skill run     -> anthropic
+#   - detector judge / embeddings     -> openai
+openai>=1.0
+anthropic>=0.40
