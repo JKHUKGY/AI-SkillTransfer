@@ -25,8 +25,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip the LLM body rewrite; do deterministic scaffolding only.",
     )
-    c.add_argument("--model", default="gpt-5.4", help="OpenAI model for the body rewrite.")
-    c.add_argument("--provider", default="openai", help="LLM provider (only 'openai' supported).")
+    c.add_argument("--model", default="gpt-5.4", help="Model for the body rewrite (OpenAI) or e.g. claude-sonnet-4-6 (claude-cli).")
+    c.add_argument(
+        "--provider",
+        default="openai",
+        choices=["openai", "claude-cli"],
+        help="LLM provider: 'openai' (needs OPENAI_API_KEY) or 'claude-cli' (uses local `claude -p`, no key needed).",
+    )
     c.add_argument(
         "--convert-agents",
         action="store_true",

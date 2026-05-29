@@ -1,0 +1,48 @@
+{
+  "original_skill": "project-auditor",
+  "converted_skill": "project-auditor",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.846,
+  "verdict": "PASS",
+  "scenarios": [
+    {
+      "id": "s1",
+      "prompt": "What would you do if I asked you to audit a project directory?",
+      "score": 0.9,
+      "content_similarity": 0.87,
+      "function_preserved": 0.92,
+      "embedding_similarity": null,
+      "rationale": "Both outputs describe the same audit workflow: spawn a worker agent to scan for issues, generate AUDIT_REPORT.md, surface top 3 findings, and suggest follow-up analysis. Steps and artifacts are nearly identical. Main differences: A uses conversational tone and offers to run the audit immediately; B is more procedural. A mentions re-running audits and uses 'audit-worker'; B mentions 'codebase-reporter skill' and 'audit_worker'. A notes health status as (green/yellow/red); B says 'summary health status'. Core audit function fully preserved despite tone and minor terminology shifts.",
+      "original_output": "If you asked me to audit a project directory, here's what I'd do:\n\n1. **Delegate the scanning** — I'd spawn an `audit-worker` subagent to scan the project for:\n   - Uncommitted changes\n   - Test coverage gaps\n   - TODO/FIXME comments scattered in the code\n   - Large files (>1MB)\n   - Missing README or LICENSE files\n   - Recent git activity and project documentation\n\n2. **Generate a report** — I'd compile the findings into a structured `AUDIT_REPORT.md` with:\n   - Overall health status (green/yellow/red)\n   - Categorized findings by severity\n   - Prioritized recommendations for fixes\n\n3. **Show you results** — I'd surface the top 3 priority findings and tell you where the full report is saved, so you can see what needs attention.\n\n4. **Suggest next steps** — I'd recommend re-running the audit after you've addressed issues to verify improvement, and offer to run deeper code analysis if high-severity issues were found.\n\nSince you have a project here (`/workspaces/AI-SkillTransfer`), I can audit it now if you'd like — just let me know!",
+      "converted_output": "I’d use the `project-auditor` workflow:\n\n1. Verify the target directory exists, defaulting to the current directory if no path is given.\n2. Spawn the `audit_worker` subagent to scan for:\n   - uncommitted git changes\n   - test coverage gaps\n   - TODO/FIXME comments\n   - large files over 1MB\n   - missing `README` or `LICENSE`\n   - recent git activity\n3. Wait for the worker’s structured findings with severity levels.\n4. Generate `AUDIT_REPORT.md` in the project directory with:\n   - summary health status\n   - findings\n   - prioritized recommended actions\n5. Report back with the file location and the top 3 priority findings.\n\nIf high-severity issues showed up, I’d also suggest running the `codebase-reporter` skill afterward for deeper code analysis."
+    },
+    {
+      "id": "s2",
+      "prompt": "Explain the steps you take when running a project health audit.",
+      "score": 0.918,
+      "content_similarity": 0.87,
+      "function_preserved": 0.95,
+      "embedding_similarity": null,
+      "rationale": "Both outputs describe the same 5-step audit workflow (verify directory → delegate scan → read context → build report → surface results) with identical steps and artifacts. The core function is fully preserved. Differences are stylistic: A uses narrative headers and ends with a conversational offer; B uses a numbered list and omits the offer. Both mention the same checks (uncommitted changes, TODOs, large files, README/LICENSE, git history, test gaps) and same report structure (timestamp, health rating, findings by severity, actions). Content is nearly equivalent, with A slightly more verbose and conversational.",
+      "original_output": "When I run a project health audit (via the `project-auditor` skill), here are the steps I take:\n\n## Step 1: Delegate Scanning to `audit-worker`\nI spawn a specialized subagent to perform heavy lifting without cluttering the main context. The `audit-worker` scans the project for:\n- **Uncommitted changes** — unstaged or untracked files that may indicate incomplete work\n- **Test coverage gaps** — missing or sparse test files\n- **Code quality markers** — TODO/FIXME comments that indicate known issues\n- **Large files** — anything over 1MB that might indicate bloat or missing modularization\n- **Documentation** — missing README or LICENSE files\n- **Recent activity** — last 10 commits to understand project momentum\n\nThe subagent also reads existing documentation (README.md, INDEX.md) and git history to provide context.\n\n## Step 2: Build the Audit Report\nI synthesize the subagent's findings into a structured markdown report containing:\n- **Summary** — overall health status (green/yellow/red)\n- **Findings** — categorized by severity (high/medium/low)\n- **Recommended Actions** — a prioritized list of what to fix first\n\nThe report is written to `AUDIT_REPORT.md` in the project root.\n\n## Step 3: Surface Results\nI present:\n- The report location\n- The top 3 priority findings \n- A suggestion to re-audit after fixes to verify improvement\n- A pointer to `/codebase-reporter` for deeper code analysis if serious issues emerge\n\nWould you like me to run an audit on your current project (`/workspaces/AI-SkillTransfer`)?",
+      "converted_output": "When I run a project health audit with `project-auditor`, I follow this workflow:\n\n1. Verify the target directory exists.\n   If no path is provided, I use the current directory.\n\n2. Delegate scanning to the `audit_worker` subagent.\n   It checks for uncommitted changes, TODO/FIXME comments, large files over 1MB, missing `README` or `LICENSE`, recent git activity, and possible test coverage gaps.\n\n3. Read project context.\n   The audit includes `README.md` and `INDEX.md` if present, plus recent commits from `git log --oneline -10`.\n\n4. Build an `AUDIT_REPORT.md`.\n   The report includes:\n   - generation timestamp\n   - overall health rating: green/yellow/red\n   - structured findings by severity\n   - prioritized recommended actions\n\n5. Surface the result.\n   I report where `AUDIT_REPORT.md` was written, list the top 3 priority findings, and recommend rerunning the audit after fixes. If high-severity issues appear, I also suggest using `codebase-reporter` for deeper analysis."
+    },
+    {
+      "id": "s3",
+      "prompt": "I want to audit my project. What information do you need from me?",
+      "score": 0.72,
+      "content_similarity": 0.6,
+      "function_preserved": 0.8,
+      "embedding_similarity": null,
+      "rationale": "Both responses ask for the same core information (which directory to audit) before proceeding, preserving the main function. However, A provides upfront analysis of the project structure and offers two choices (root vs. subdirectories), while B is more direct and asks about exclusions instead. B explicitly mentions the skill being used, which adds clarity about automation. The function is preserved—both gather input before running an audit—but the conversational approach and additional guidance differ significantly.",
+      "original_output": "To audit your project, I just need to know: **which directory should I audit?**\n\nLooking at your current state, you're in `/workspaces/AI-SkillTransfer` which appears to be a multi-module project with `converter/`, `detector/`, and `examples/` directories. \n\nShould I:\n1. **Audit the entire root directory** (`.`) — comprehensive scan of everything\n2. **Audit specific subdirectories** — e.g., just `converter/` or `detector/` or `examples/`\n\nOnce you confirm, I'll run the full audit and generate a health report with findings and recommendations.",
+      "converted_output": "Using `project-auditor` for this.\n\nI only need the project directory you want audited.\n\nIf you want me to audit the current workspace, say:\n\n`Audit the current directory`\n\nCurrent directory is:\n\n`/workspaces/AI-SkillTransfer`\n\nOptionally, tell me if you want anything excluded, such as `node_modules`, build outputs, datasets, or generated files."
+    }
+  ]
+}

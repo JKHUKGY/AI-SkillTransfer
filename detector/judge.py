@@ -1,5 +1,8 @@
 """Equivalence judging: LLM-as-judge (+ optional embedding cross-check), and a
-deterministic mock judge for offline plumbing tests."""
+deterministic mock judge for offline plumbing tests.
+
+claude_cli_judge uses the local `claude -p` binary — no API key needed.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +10,7 @@ import json
 import math
 import os
 import re
+import subprocess
 
 from .models import JudgeResult
 
@@ -79,6 +83,47 @@ def llm_judge(
         function_preserved=_clamp(data.get("function_preserved", 0.0)),
         rationale=str(data.get("rationale", "")),
     )
+
+
+def claude_cli_judge(
+    scenario_id: str,
+    task: str,
+    output_a: str,
+    output_b: str,
+    *,
+    model: str = "claude-haiku-4-5-20251001",
+) -> JudgeResult:
+    """LLM-as-judge via the `claude -p` CLI (no API key needed)."""
+    payload = json.dumps(
+        {"task": task, "A_original": output_a, "B_converted": output_b}, ensure_ascii=False
+    )
+    try:
+        result = subprocess.run(
+            ["claude", "-p", payload, "--model", model, "--append-system-prompt", _JUDGE_SYSTEM],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+            stdin=subprocess.DEVNULL,
+        )
+        content = result.stdout.strip()
+        if not content:
+            raise RuntimeError(f"claude CLI judge returned empty output: {result.stderr.strip()}")
+        data = _parse_json_object(content)
+        return JudgeResult(
+            scenario_id=scenario_id,
+            content_similarity=_clamp(data.get("content_similarity", 0.0)),
+            function_preserved=_clamp(data.get("function_preserved", 0.0)),
+            rationale=str(data.get("rationale", "")),
+        )
+    except RuntimeError:
+        raise
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("claude CLI judge timed out")
+    except FileNotFoundError:
+        raise RuntimeError("claude not found in PATH")
+    except Exception as e:
+        raise RuntimeError(f"claude CLI judge failed: {e}") from e
 
 
 def embedding_similarity(text_a: str, text_b: str, *, model: str = "text-embedding-3-small") -> float:

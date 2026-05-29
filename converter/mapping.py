@@ -31,11 +31,14 @@ CLAUDE_PRIVATE_FIELDS = {
     "shell",
 }
 
-# Claude model name -> Codex model (override via config if model lineup changes).
+# Claude model name -> Codex model.
+# All tiers map to "gpt-5.5" (the only confirmed-working model for ChatGPT accounts
+# as of 2026-05). API-key users with o-series access can override via --model.
+# "inherit"/None -> omit model line entirely, letting Codex use its runtime default.
 MODEL_MAP = {
-    "opus": "gpt-5.4",
-    "sonnet": "gpt-5.4-mini",
-    "haiku": "gpt-5.3-codex-spark",
+    "opus": "gpt-5.5",
+    "sonnet": "gpt-5.5",
+    "haiku": "gpt-5.5",
     "inherit": None,  # omit -> inherit
 }
 

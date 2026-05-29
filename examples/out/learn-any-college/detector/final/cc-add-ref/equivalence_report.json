@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-add-ref",
+  "converted_skill": "cc-add-ref",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.15,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "s1",
+      "prompt": "I found a great paper on graph algorithms at https://arxiv.org/abs/1234. Add it to my references.",
+      "score": 0.11,
+      "content_similarity": 0.05,
+      "function_preserved": 0.15,
+      "embedding_similarity": null,
+      "rationale": "A validates the input URL, identifies the format issue, and guides the user on how to proceed with the reference addition. B reports a missing directory structure and redirects the user to reconfigure—it fails to attempt the core task. A preserves the reference-management workflow; B errors out with a generic configuration failure. Function is not preserved.",
+      "original_output": "I notice the URL https://arxiv.org/abs/1234 isn't a valid arXiv paper ID (arXiv IDs are formatted like `2305.12345` or `cs/0512077`). \n\nTo add your paper to references, I need:\n1. **A valid arXiv URL** (or direct PDF link), like `https://arxiv.org/abs/2403.12345`\n2. Or you can **paste the paper details** directly\n\nCould you provide the correct paper details? Once you do, I'll:\n- Download the PDF to `references/readings/`\n- Create an INDEX.md to track all your references\n- Organize them by category (slides, textbooks, readings, supplementary)",
+      "converted_output": "The expected course directory structure is not set up. Please navigate to a valid course project directory that contains `references/directory-structure.md`."
+    },
+    {
+      "id": "s2",
+      "prompt": "Add the textbook 'Introduction to Algorithms' by CLRS to the course references.",
+      "score": 0.26,
+      "content_similarity": 0.35,
+      "function_preserved": 0.2,
+      "embedding_similarity": null,
+      "rationale": "Both identify the missing directory structure, but A tries to solve the user's problem by asking clarifying questions and offering help, while B acts as a prerequisite check that rejects the request and redirects. A is conversational and solution-oriented; B is dismissive. The core function—helping the user add a reference—is not preserved in B, which instead acts as a gatekeeper.",
+      "original_output": "I see this is the AI-SkillTransfer project, which doesn't have a course references directory yet. To add the \"Introduction to Algorithms\" textbook by CLRS using `/cc-add-ref`, I need one of the following:\n\n1. **URL** to the textbook (e.g., a direct PDF link, course website, or archive link)\n2. **Pasted text** with course information or links\n3. **Screenshot path** if you have an image with the resource\n\nCould you provide:\n- A URL where the textbook can be accessed or downloaded?\n- Or should I create a new course references directory structure first for this project?",
+      "converted_output": "The expected course directory structure is not set up. Please navigate to a valid course project directory that contains `references/directory-structure.md`."
+    },
+    {
+      "id": "s3",
+      "prompt": "I want to add a Khan Academy video on sorting algorithms as a reference resource.",
+      "score": 0.08,
+      "content_similarity": 0.05,
+      "function_preserved": 0.1,
+      "embedding_similarity": null,
+      "rationale": "A actively helps the user add a Khan Academy reference by asking for the URL or offering to search, with a clear implementation plan. B checks for directory structure prerequisites and fails fast with an error message. These perform fundamentally different functions: A guides the user through the task; B blocks execution and defers to external instructions. B doesn't help accomplish the stated goal—it just validates preconditions.",
+      "original_output": "I can help you add a Khan Academy video on sorting algorithms. Do you have a specific Khan Academy URL for the video you'd like to add? For example, it could be a URL like:\n- A specific sorting algorithm tutorial (e.g., quicksort, merge sort, bubble sort)\n- A playlist of sorting algorithm videos\n- A course module on algorithms\n\nOnce you provide the URL, I'll:\n1. Fetch and organize the resource\n2. Create the `references/` directory structure if needed\n3. Update an INDEX.md to track the resource\n\nAlternatively, if you'd like me to search for a popular Khan Academy sorting algorithms resource, just let me know and I can find and add it for you.",
+      "converted_output": "The expected course directory structure is not set up. Please navigate to a valid course project directory that contains `references/directory-structure.md`.\n\nI stopped before reading or modifying anything else, per the active `cc-add-ref` instructions."
+    }
+  ]
+}

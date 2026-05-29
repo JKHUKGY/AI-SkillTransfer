@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 
 from .models import LoadedSkill, Scenario
@@ -79,7 +80,10 @@ def auto_generate(
         "You design test prompts to verify that two implementations of the same skill "
         "behave equivalently. Given a skill's name, description, and instructions, produce "
         f"{n} concise, realistic user prompts that would trigger and exercise this skill, "
-        "including at least one edge case. Return ONLY a JSON array of strings."
+        "including at least one edge case. "
+        "IMPORTANT: Write natural-language task descriptions only — do NOT generate slash "
+        "commands like /skill-name or command-line invocations. The prompts should read as "
+        "a user explaining what they want done. Return ONLY a JSON array of strings."
     )
     user = json.dumps(
         {"name": skill.name, "description": skill.description, "instructions": skill.body[:4000]},
@@ -94,6 +98,38 @@ def auto_generate(
     content = (resp.choices[0].message.content or "").strip()
     prompts = _parse_json_array(content)
     return [Scenario(id=f"auto{i+1}", prompt=p) for i, p in enumerate(prompts[:n])]
+
+
+def auto_generate_claude_cli(
+    skill: LoadedSkill, n: int, *, model: str = "claude-haiku-4-5-20251001"
+) -> list[Scenario]:
+    """Generate test scenarios via the `claude -p` CLI (no API key needed)."""
+    sys_prompt = (
+        "You design test prompts to verify that two implementations of the same skill "
+        "behave equivalently. Given a skill's name, description, and instructions, produce "
+        f"{n} concise, realistic user prompts that would trigger and exercise this skill, "
+        "including at least one edge case. "
+        "IMPORTANT: Write natural-language task descriptions only — do NOT generate slash "
+        "commands like /skill-name or command-line invocations. The prompts should read as "
+        "a user explaining what they want done. Return ONLY a JSON array of strings."
+    )
+    user = json.dumps(
+        {"name": skill.name, "description": skill.description, "instructions": skill.body[:4000]},
+        ensure_ascii=False,
+    )
+    try:
+        result = subprocess.run(
+            ["claude", "-p", user, "--model", model, "--append-system-prompt", sys_prompt],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+            stdin=subprocess.DEVNULL,
+        )
+        prompts = _parse_json_array(result.stdout.strip())
+        return [Scenario(id=f"auto{i+1}", prompt=p) for i, p in enumerate(prompts[:n])]
+    except Exception as e:
+        raise RuntimeError(f"auto-generate via claude CLI failed: {e}") from e
 
 
 def _parse_json_array(content: str) -> list[str]:

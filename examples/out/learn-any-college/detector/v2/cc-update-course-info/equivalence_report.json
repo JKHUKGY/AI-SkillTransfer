@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-update-course-info",
+  "converted_skill": "cc-update-course-info",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.4613,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "auto1",
+      "prompt": "I just enrolled in a course and the syllabus is posted on Canvas at https://canvas.example.edu/courses/12345. Can you extract the instructor information, class schedule, grading breakdown, and key dates, then update my course information file?",
+      "score": 0.444,
+      "content_similarity": 0.18,
+      "function_preserved": 0.62,
+      "embedding_similarity": null,
+      "rationale": "A asks for clarification and provides no output; B attempts the main function (fetch and extract), partially succeeds (updates COURSE_INFO.md with URL and date), but fails at extraction due to the invalid placeholder URL (DNS error). B is more action-oriented and closer to the intended workflow (update file with extracted data), though both encounter the same blocker: the syllabus is unreachable. B attempts to accomplish the goal despite the constraint; A defers. B's failure is more informative than A's request.",
+      "original_output": "I need your permission to fetch the URL. However, I also noticed that `canvas.example.edu` appears to be a placeholder URL. Could you provide:\n\n1. **Your actual Canvas URL** (it typically looks like `https://[your-institution].instructure.com/courses/[number]`), or\n2. **Copy and paste the syllabus text** directly here, or\n3. **Share the path to a local syllabus file** (PDF, Word, or text)\n\nOnce you provide the real source, I can extract the instructor information, class schedule, grading breakdown, and key dates, then update your COURSE_INFO.md file accordingly.",
+      "converted_output": "Updated [COURSE_INFO.md](/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF/COURSE_INFO.md) with the exact Canvas course URL and a 2026-05-28 source note.\n\nI could not extract instructor info, class schedule, grading breakdown, or key dates because `https://canvas.example.edu/courses/12345` does not resolve from this environment (`curl: Could not resolve host`). The existing `[TODO]` placeholders remain for those fields.\n\nStill missing:\n- Instructor and TA details\n- Class schedule / weekly outline\n- Grading percentages\n- Midterm, final, deadlines, holidays\n\nNext best source: paste the Canvas syllabus text here or provide a downloaded syllabus file path."
+    },
+    {
+      "id": "auto2",
+      "prompt": "I copied the course syllabus text from my school's website. Can you parse it and extract the instructor contact details, meeting times, grading policy, and assignment deadlines to update my course quick reference?",
+      "score": 0.63,
+      "content_similarity": 0.45,
+      "function_preserved": 0.75,
+      "embedding_similarity": null,
+      "rationale": "Both responses aim to extract syllabus info and update course reference, but take different approaches. A asks for input flexibly (paste or file path) and explains the full workflow upfront. B skips explanation and assumes a specific COURSE_INFO.md location exists, asking for confirmation instead. While B's discovery of the actual directory is helpful context, it makes an assumption that could be wrong—the user might need a different file or location. A's approach is more robust because it doesn't assume file structure. Both will extract and update info once they get the syllabus, so core function is preserved, but B's assumption about where to write introduces risk if the assumption is incorrect.",
+      "original_output": "I don't have the course info update skill available in this environment, but I can help you manually! Here's what I need:\n\n**Please paste or share:**\n1. The syllabus text you copied (you can paste it directly in your next message)\n2. Or the file path if you have it saved locally (e.g., `~/Downloads/syllabus.pdf` or `~/syllabus.txt`)\n\nOnce you provide that, I'll:\n- Extract instructor contact details, meeting times, grading breakdown, and assignment deadlines\n- Read your existing `COURSE_INFO.md` \n- Update it with all the extracted information in a clean, organized format\n\nGo ahead and paste the syllabus content or give me the file path!",
+      "converted_output": "I found `COURSE_INFO.md` inside:\n\n`/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF`\n\nPlease send the syllabus text you copied, and confirm whether I should update that course directory’s `COURSE_INFO.md`."
+    },
+    {
+      "id": "auto3",
+      "prompt": "My course information is split across multiple places: the main course website at https://example.edu/bio-101, a PDF syllabus I downloaded at ~/Downloads/BIO101_Syllabus.pdf, and some office hours details I have in a text file. Can you consolidate everything into one comprehensive course information file?",
+      "score": 0.31,
+      "content_similarity": 0.25,
+      "function_preserved": 0.35,
+      "embedding_similarity": null,
+      "rationale": "A asks clarifying questions and explains the planned workflow before acting; B actually executes and produces a COURSE_INFO.md file while reporting what succeeded and what's missing. They have fundamentally different interaction patterns: A is preparatory (gather requirements → plan → ask for missing info), while B is action-oriented (attempt consolidation → report results and gaps). Both ultimately request the same missing information, but B accomplishes partial work (creates the file structure and documents what's missing), whereas A only plans. The original's defensive, ask-before-proceeding approach is not preserved—B skips ahead and attempts the task first.",
+      "original_output": "I can help you consolidate all that course information! Let me gather the details. First, I need to clarify one thing:\n\n**What's the path to your text file with office hours details?** You mentioned you have it, but didn't specify the location. For example, is it something like `~/Downloads/office_hours.txt` or another path?\n\nOnce you provide that, I'll use the update-course-info skill to:\n1. Extract from the course website URL\n2. Read the PDF syllabus \n3. Parse the office hours text file\n4. Consolidate everything into a single `COURSE_INFO.md` quick reference file\n\nJust give me the text file path and I'll get started!",
+      "converted_output": "Updated [COURSE_INFO.md](/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF/COURSE_INFO.md) in the course project.\n\nWhat was updated:\n- Set the course identifier to `BIO 101`.\n- Added the provided course website URL.\n- Reorganized the file into the required 12-section quick-reference structure.\n- Added timestamped source notes and a source log for 2026-05-28.\n- Removed the conflicting old “Organic Chemistry” content and kept unresolved items as `[TODO]`.\n\nStill missing:\n- `~/Downloads/BIO101_Syllabus.pdf` was not found.\n- No office-hours text file path was provided or found.\n- `https://example.edu/bio-101` returned only the generic Example Domain page, so no course details were extractable from it.\n\nNext useful input would be the actual syllabus file path and the office-hours text file path."
+    }
+  ]
+}

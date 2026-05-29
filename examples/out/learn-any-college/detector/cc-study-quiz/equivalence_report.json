@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-study-quiz",
+  "converted_skill": "cc-study-quiz",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.576,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "auto1",
+      "prompt": "We just discussed how closures work in JavaScript. Can you give me a quiz question to verify I understand this concept?",
+      "score": 0.648,
+      "content_similarity": 0.45,
+      "function_preserved": 0.78,
+      "embedding_similarity": null,
+      "rationale": "Both deliver a quiz question to test closure understanding, so the core function is preserved. However, they differ significantly in approach: A provides a practical code-snippet question testing closure behavior and retains implicit closure state, while B asks a conceptual definition question. A includes scaffolding (acknowledges missing context, explains what the question tests), whereas B is stripped down. A's deeper, code-based question better validates understanding than B's definitional question. Both use multiple-choice format, but the actual content tested is quite different.",
+      "original_output": "I don't see a prior discussion of closures in our conversation history, but I'm happy to create a quiz question for you! Let me design one to test your understanding:\n\n---\n\n📝 **Quick Check:**\n\nWhat will be logged to the console when this code runs?\n\n```javascript\nfunction outer(x) {\n  return function inner() {\n    return x;\n  };\n}\n\nconst func1 = outer(5);\nconst func2 = outer(10);\n\nconsole.log(func1());\nconsole.log(func2());\n```\n\n**A.** `5` and `10` — each returned function remembers its own `x`\n\n**B.** `10` and `10` — the second call overwrites `x` for both\n\n**C.** `undefined` and `undefined` — `x` is lost when `outer` finishes\n\n**D.** It throws an error because `x` is no longer defined\n\nPlease enter your answer (A/B/C/D):\n\n---\n\n(This tests whether you understand that closures retain access to variables from their enclosing scope, and that each closure maintains its own independent reference.)",
+      "converted_output": "📝 Quick Check:\n\nWhat does a JavaScript closure allow a function to do?\n\nA. Automatically bind `this` to the global object  \nB. Access variables from its outer scope even after that outer function has finished running  \nC. Prevent variables from being changed anywhere in the program  \nD. Convert local variables into global variables  \n\nPlease enter your answer: A, B, C, or D."
+    },
+    {
+      "id": "auto2",
+      "prompt": "Create a challenging multiple choice question about the differences between promises and async/await that might trip me up.",
+      "score": 0.55,
+      "content_similarity": 0.25,
+      "function_preserved": 0.75,
+      "embedding_similarity": null,
+      "rationale": "Both are challenging MCQs about promises/async differences that could trap someone. However, A tests practical execution order/timing (when you await matters for parallelization — a real production gotcha), while B tests conceptual facts about syntax/type system (async returns Promise, error handling scope). Core function of being a tricky question is preserved, but the knowledge domain and practical relevance differ significantly. A is more about debugging real code; B is more about language semantics.",
+      "original_output": "📝 **Quick Check:**\n\nWhat is the key difference in behavior between these two code blocks?\n\n**Option A:**\n```javascript\nconst p1 = fetch('/api/user');\nconst p2 = fetch('/api/posts');\nconst user = await p1;\nconst posts = await p2;\n```\n\n**Option B:**\n```javascript\nconst user = await fetch('/api/user');\nconst posts = await fetch('/api/posts');\n```\n\nA. Option A runs both requests in parallel; Option B runs them sequentially\nB. Option B returns a Promise; Option A returns the actual values\nC. Option A will fail if either request fails; Option B requires explicit error handling\nD. They're functionally identical — async/await and Promise syntax are fully interchangeable\n\n**Please enter your answer (A/B/C/D):**\n\nThis one tests whether you understand that **when** you `await` matters just as much as **how** you `await`, and it's a classic gotcha in async code optimization.",
+      "converted_output": "📝 Quick Check:\n\nWhich statement best describes a real difference between Promises with `.then()` chains and `async/await`?\n\nA. `async/await` makes asynchronous code run synchronously, while Promises always run asynchronously.\n\nB. An `async` function always returns a Promise, even if you return a plain value.\n\nC. Errors thrown inside a `.then()` callback cannot be caught with `.catch()`.\n\nD. `await` can be used anywhere in JavaScript, but `.then()` only works inside async functions.\n\nPlease enter your answer: `A`, `B`, `C`, or `D`."
+    },
+    {
+      "id": "auto3",
+      "prompt": "I keep mixing up const and let. Can you give me a true/false question about variable scoping to test whether I really get the distinction?",
+      "score": 0.53,
+      "content_similarity": 0.35,
+      "function_preserved": 0.65,
+      "embedding_similarity": null,
+      "rationale": "Both questions test understanding of const/let differences, but they target different aspects. A focuses on scope (const block scope vs let function scope — a false claim), while B focuses on initialization/reassignment rules (a true claim). Both preserve the goal of revealing confusion, but A isolates scope confusion while B isolates reassignment confusion. For someone confusing const and let in practice, B is likely more useful since reassignment rules cause more everyday bugs than scope differences, but A specifically tests the scoping claim that was stated. The function is partially preserved—the core goal (test const/let understanding) remains, but which confusion point is targeted differs.",
+      "original_output": "📝 True or False:\n\n**`const` has block scope while `let` has function scope.**\n\nIs this statement correct? Why or why not?\n\n(Think about what each keyword allows in terms of where variables are accessible and what reassignment rules apply.)",
+      "converted_output": "📝 True or False:\n\n`const` and `let` have the same block scope rules in JavaScript; the main difference is that `const` must be initialized when declared and cannot be reassigned.\n\nIs this statement correct? Why or why not?"
+    }
+  ]
+}

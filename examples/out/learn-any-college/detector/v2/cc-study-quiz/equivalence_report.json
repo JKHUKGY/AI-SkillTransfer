@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-study-quiz",
+  "converted_skill": "cc-study-quiz",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.472,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "auto1",
+      "prompt": "I just finished learning about closures in JavaScript. Can you quiz me to verify I actually understand how they work?",
+      "score": 0.768,
+      "content_similarity": 0.6,
+      "function_preserved": 0.88,
+      "embedding_similarity": null,
+      "rationale": "Both deliver a closure quiz to verify understanding, preserving the core function. However, they test different closure concepts: A tests closure persistence (same function, multiple calls), while B tests independent scope (multiple closures, each with its own state). B's question is slightly more sophisticated and comprehensive, testing the subtle distinction that each closure maintains separate variables—a deeper understanding check than A's simpler example. The wording and code structure differ, and the focus shifts, but both accomplish the primary goal of quizzing closure knowledge.",
+      "original_output": "I'll create a quiz question for you to verify your closure understanding:\n\n---\n\n📝 **Quick Check:**\n\nConsider this code:\n\n```javascript\nfunction createCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter());\nconsole.log(counter());\nconsole.log(counter());\n```\n\nWhat will be printed to the console?\n\nA. `undefined undefined undefined`  \nB. `1 1 1`  \nC. `1 2 3`  \nD. `Error: count is not defined`\n\nPlease enter your answer (A/B/C/D):",
+      "converted_output": "📝 Quick Check:\n\nWhat will this JavaScript code log, and why?\n\n```js\nfunction makeCounter() {\n  let count = 0;\n\n  return function () {\n    count += 1;\n    return count;\n  };\n}\n\nconst counterA = makeCounter();\nconst counterB = makeCounter();\n\nconsole.log(counterA());\nconsole.log(counterA());\nconsole.log(counterB());\n```\n\nA. `1, 1, 1` because each function call resets `count`  \nB. `1, 2, 1` because each returned function closes over its own `count`  \nC. `1, 2, 3` because `count` is shared globally  \nD. Error, because `count` is not accessible after `makeCounter` finishes\n\nPlease enter your answer: A/B/C/D."
+    },
+    {
+      "id": "auto2",
+      "prompt": "Give me a tricky question about Python's GIL that would catch people who only have surface-level understanding of threading.",
+      "score": 0.0,
+      "content_similarity": 0.0,
+      "function_preserved": 0.0,
+      "embedding_similarity": null,
+      "rationale": "B is a prerequisite error message ('start a cc-study session first'), not an answer to the user's request for a tricky GIL question. A directly answers the task with a detailed, multi-part question that distinguishes surface-level from deep understanding. B completely fails to deliver the requested content—it's not a converted version of A's response, but rather a broken skill invocation that blocks the user's request instead of fulfilling it.",
+      "original_output": "Here's a tricky question that separates surface-level understanding from real knowledge:\n\n```\n📝 GIL Insight Question:\n\nYou have two Python programs:\n\nProgram A: 4 threads each doing 10 million integer operations\nProgram B: 4 threads each doing network requests (waiting for responses)\n\nSomeone says: \"The GIL prevents both from getting any speedup from threading.\"\n\nIs this correct? Explain your reasoning.\n```\n\n**What catches surface-level thinkers:**\nThey'll say \"yes, the GIL prevents parallelism\" — not realizing that the GIL is *released* during I/O waits (blocking syscalls). Program B will see real speedup; Program A won't.\n\n**What reveals deeper understanding:**\n- Recognizing the distinction between **CPU-bound** vs **I/O-bound** work\n- Knowing that **the GIL is released during I/O operations** (file reads, network requests, etc.)\n- Understanding that threading helps when one thread blocks waiting for I/O, allowing others to run\n- Recognizing that Program A needs multiprocessing, not threading\n\n**The follow-up gotcha:**\nIf they get that right, ask: \"Why does the `time` module release the GIL during `sleep()`, but `time.perf_counter()` doesn't? What's the difference?\" — This catches people who memorized \"I/O releases the GIL\" without understanding *why*.\n\nWant me to turn this into a formal quiz you can use?",
+      "converted_output": "No learning session is active. Start a `cc-study` session first, then use this skill to check understanding."
+    },
+    {
+      "id": "auto3",
+      "prompt": "I've been studying REST API design principles. Create a question that tests whether I understand when to use different HTTP status codes and why.",
+      "score": 0.648,
+      "content_similarity": 0.45,
+      "function_preserved": 0.78,
+      "embedding_similarity": null,
+      "rationale": "Both versions create scenario-based multiple-choice questions to test HTTP status code knowledge, preserving the core function. However, they differ significantly: A tests nuanced distinctions within success codes (200/201/202/204 with a data-return constraint), while B tests across broader categories (4xx/5xx error codes). Critically, A includes a pedagogical explanation of what the question tests; B omits this. A's scenario is more complex (adding a constraint about returning confirmation data), making it more sophisticated for testing decision-making. B is simpler and more direct, but loses the 'explain what's being tested' component that enhances the original's teaching value. Both are valid questions, but A more fully addresses the implicit 'why' aspect of the task.",
+      "original_output": "I'll create a question that tests your understanding of HTTP status code semantics and decision-making:\n\n---\n\n📝 **Scenario-Based Question:**\n\nYou're building a REST API for a note-taking app. A user makes a request to delete a note. Your system successfully processes the request and the note no longer exists in the database. However, you want to send the user confirmation that the deletion completed, including a summary of what was deleted.\n\nWhich HTTP status code should you return, and why?\n\nA. **200 OK** — The request succeeded and you're returning the deletion summary in the response body\n\nB. **201 Created** — The request succeeded and created a new state in the system\n\nC. **202 Accepted** — The request was accepted but processing isn't complete yet\n\nD. **204 No Content** — The request succeeded but you have no meaningful data to return\n\n**Please enter your answer (A/B/C/D) and briefly explain your reasoning:**\n\n---\n\nThis question tests whether you understand:\n- The semantic difference between 2xx codes (not just \"success\")\n- Why response body content matters in the choice\n- The distinction between \"success with data to return\" vs \"success with nothing to return\"\n\nTake your time and answer in your own words!",
+      "converted_output": "📝 Quick Check:\n\nA client sends `POST /users` with a valid JSON body, but the email address is already registered. Which status code is the best choice, and why?\n\nA. `400 Bad Request`, because the request body is invalid JSON  \nB. `401 Unauthorized`, because the user is not allowed to create the account  \nC. `409 Conflict`, because the request conflicts with existing resource state  \nD. `500 Internal Server Error`, because the server could not create the user  \n\nPlease enter your answer (A/B/C/D):"
+    }
+  ]
+}

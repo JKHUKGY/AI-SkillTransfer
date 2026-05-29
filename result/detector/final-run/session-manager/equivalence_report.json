@@ -1,0 +1,48 @@
+{
+  "original_skill": "session-manager",
+  "converted_skill": "session-manager",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.4127,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "s1",
+      "prompt": "Create a new session called my-research.",
+      "score": 0.788,
+      "content_similarity": 0.65,
+      "function_preserved": 0.88,
+      "embedding_similarity": null,
+      "rationale": "B preserves the core function—session is created and user gets the resume command—but drops A's explanatory framing about permissions, file locations (/.../.claude/skills/session-manager/sessions/my-research/), and config.json creation. The actual outcome (a working session you can resume) is the same; A just includes more contextual scaffolding about *how* that happens. Function preserved because both deliver a usable session with clear next steps, but content differs in pedagogical detail and tone.",
+      "original_output": "I need your permission to create the session directory and config file. Once you grant permission, I'll set up the `my-research` session at `/workspaces/AI-SkillTransfer/.claude/skills/session-manager/sessions/my-research/` with a `config.json` file.\n\nSession `my-research` will be created. You can resume it next time with `/session-manager resume my-research`.",
+      "converted_output": "Session `my-research` created. Resume it next time with: `session-manager resume my-research`"
+    },
+    {
+      "id": "s2",
+      "prompt": "List all my active sessions.",
+      "score": 0.24,
+      "content_similarity": 0.15,
+      "function_preserved": 0.3,
+      "embedding_similarity": null,
+      "rationale": "Both attempt to list sessions, but produce contradictory outputs for the same task. If comparing same system state: A shows no sessions while B shows an active session—indicating the conversion either queries wrong data or broke the listing logic. The formatting differs (help text vs. table), but the core function (list active sessions) is only preserved if both are querying the same backend correctly.",
+      "original_output": "No sessions yet. Create one with `/session-manager create <name>`.",
+      "converted_output": "Active sessions:\n\n| Session | Status | Created |\n|---|---|---|\n| `my-research` | active | `2026-05-29T06:39:44Z` |"
+    },
+    {
+      "id": "s3",
+      "prompt": "Resume the session named my-research.",
+      "score": 0.21,
+      "content_similarity": 0.15,
+      "function_preserved": 0.25,
+      "embedding_similarity": null,
+      "rationale": "The outputs are mutually exclusive: A reports the session doesn't exist and offers alternatives; B claims the session was successfully resumed with config updates. This indicates fundamentally different behaviors—either different error handling or the conversion changed when/how sessions are created. If the session doesn't exist, A is correct and B incorrectly claims success. If it exists, A incorrectly reports it missing. Without verifying actual filesystem state, these appear to be incompatible implementations, not equivalent ones. The converted skill either added auto-creation behavior or lost session-existence checking.",
+      "original_output": "Session not found. The \"my-research\" session doesn't exist yet. Would you like me to create it with `/session-manager create my-research`, or list available sessions with `/session-manager list`?",
+      "converted_output": "Session `my-research` resumed.\n\nNo prior `notes.md` content was present. Updated `sessions/my-research/config.json` with `status: active` and `resumed_at: 2026-05-29T06:41:12+00:00`."
+    }
+  ]
+}

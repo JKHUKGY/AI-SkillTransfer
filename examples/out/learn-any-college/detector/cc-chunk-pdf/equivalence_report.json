@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-chunk-pdf",
+  "converted_skill": "cc-chunk-pdf",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.8133,
+  "verdict": "PASS",
+  "scenarios": [
+    {
+      "id": "auto1",
+      "prompt": "Split my 650-page chemistry textbook into chapters and generate an index file.",
+      "score": 0.84,
+      "content_similarity": 0.75,
+      "function_preserved": 0.9,
+      "embedding_similarity": null,
+      "rationale": "Both responses accomplish the core function: prompting the user for the PDF file path before proceeding. However, B proactively searches the file system and customizes the example to the actual project directory (/workspaces/AI-SkillTransfer), whereas A provides generic example paths. This makes B more context-aware and actionable in this specific environment, but both lead to the same next step (user provides path → proceed with chunking). The filesystem check in B is an enhancement rather than a functional change.",
+      "original_output": "I'll help you chunk your chemistry textbook and create an index file. I need the path to your PDF file first.\n\nWhat's the full path to your chemistry textbook PDF? (e.g., `textbooks/chemistry.pdf` or `/home/user/documents/chemistry_textbook.pdf`)",
+      "converted_output": "I couldn’t find any PDF files under `/workspaces/AI-SkillTransfer`.\n\nPlease provide the path to the chemistry textbook PDF, for example:\n\n```bash\n/workspaces/AI-SkillTransfer/textbook.pdf\n```\n\nOnce I have the file path, I’ll generate the chapter index and split the PDF into chapter files."
+    },
+    {
+      "id": "auto2",
+      "prompt": "I have a 500-page PDF with no chapter structure or bookmarks. Can you automatically detect and chunk it into logical sections?",
+      "score": 0.84,
+      "content_similarity": 0.78,
+      "function_preserved": 0.88,
+      "embedding_similarity": null,
+      "rationale": "Both responses offer to chunk the PDF with automatic section detection and generate an index + chunked files. B is more pragmatic (checks file presence upfront) and explicit about detection patterns (Chapter, Module, Lecture, Part), while A uses vaguer language ('patterns like'). The core function is identical: ask for PDF path → analyze → output structured chunks. B's approach is slightly more practical but functionally equivalent.",
+      "original_output": "I can help you automatically detect and chunk that PDF! I have a skill specifically designed for this. \n\nTo get started, I need the path to your PDF file. Could you provide:\n\n1. **The full path or filename of your PDF** (e.g., `/workspaces/my-pdf.pdf` or just `my-pdf.pdf` if it's in your working directory)\n\nOnce you provide that, the tool will:\n- Analyze the PDF to detect chapter/section titles by scanning page content for patterns like \"Chapter\", \"Section\", \"Part\", \"Module\", etc.\n- If no clear sections are found, it will intelligently split the PDF into logical chunks (around 15-20 pages each)\n- Generate a **chapter index file** (`{filename}-index.md`) listing all sections\n- Create individual **chunked PDF files** in a `{filename}-chapters/` folder for easy access\n\nWhat's the path to your PDF?",
+      "converted_output": "I can do that, but there isn’t a PDF file under `/workspaces/AI-SkillTransfer` right now.\n\nPlease provide the PDF path, or place the PDF in this workspace and tell me its filename. Once I have it, I’ll generate:\n\n- `{pdf-name}-index.md`\n- `{pdf-name}-chapters/` with logical section PDFs\n\nFor a no-bookmark 500-page PDF, I’ll scan page starts for headings like `Chapter`, `Module`, `Lecture`, `Part`, numbered section titles, and large standalone title text. If detection is weak, I’ll chunk into roughly 10-20 page sections and name them from the best title text found near each split."
+    },
+    {
+      "id": "auto3",
+      "prompt": "My 2000-page medical reference has some chapters exceeding 100 pages. How should I handle chunking to ensure pieces aren't too large?",
+      "score": 0.76,
+      "content_similarity": 0.7,
+      "function_preserved": 0.8,
+      "embedding_similarity": null,
+      "rationale": "Both outputs successfully answer the core question: how to chunk 100+ page medical chapters. Both recommend similar target sizes (10-20 pages, with 30 as a soft limit) and identify section/heading structure as a splitting strategy. However, A is conversational and tool-centric (recommending `/cc-chunk-pdf` and offering to help execute), while B is prescriptive and self-contained (providing specific chunk size rules, naming conventions, and index structure examples). B is more comprehensive and actionable as standalone guidance, whereas A requires tool availability and follow-up interaction. The core function—providing chunking strategy for dense medical content—is well-preserved, though the execution modality differs: A is \"here's a tool to help,\" B is \"here's exactly how to do it.\"",
+      "original_output": "For a medical reference with 100+ page chapters, you have a few options:\n\n**1. Automatic sub-chapter splitting** (recommended)\nIf your PDF has bookmarks/outline structure that includes sub-sections, the chunking tool will use those automatically. This gives you the cleanest split aligned with the content structure.\n\n**2. Manual target size** (if sub-chapters aren't in bookmarks)\nSet a maximum chunk size around **15-20 pages** per file. For a 100-page chapter, this means splitting it into 5-7 pieces. The skill currently defaults to 30 pages as a threshold for re-splitting, but you could need smaller pieces for medical content (where precision matters and pieces are information-dense).\n\n**3. Identify splitting points manually**\nBefore running the chunker, you could:\n- Scan the chapter for major section headings or topic boundaries\n- Note page numbers where logical breaks occur\n- Let those inform the splitting\n\n**What I'd recommend:**\nUse `/cc-chunk-pdf path/to/your-medical-reference.pdf` to process the PDF. If the tool detects bookmarks, it will attempt to use them. For chapters over 30 pages, it will propose sub-chapter splits. \n\nIf your PDF lacks fine-grained bookmarks and you get chunks that are still too large, we can refine the output afterward or adjust the splitting logic to target 15-page max chunks instead of 30.\n\nDo you want me to:\n- Run the chunking now and see what it produces?\n- Help you first inspect the PDF structure to see what bookmarks/sections exist?",
+      "converted_output": "For chapters over 30 pages, split them further by subchapter or section headings instead of keeping chapter boundaries intact.\n\nA practical rule for a 2000-page medical reference:\n\n- Target chunk size: `10-20 pages`\n- Soft maximum: `30 pages`\n- Hard maximum: `40 pages`\n- If a chapter is `>30 pages`, detect second-level headings such as:\n  - `1.1`, `1.2`, `1.3`\n  - `Diagnosis`, `Treatment`, `Pathophysiology`, `Clinical Presentation`\n  - `Section`, `Subsection`, `Part`\n- If subheadings are not reliable, split the chapter into fixed windows of about `15-20 pages`, preferably ending at the nearest page break or heading.\n\nSuggested output naming:\n\n```text\nMedicalReference-04-Cardiology-01-Overview-0120-to-0138.pdf\nMedicalReference-04-Cardiology-02-Arrhythmias-0139-to-0158.pdf\nMedicalReference-04-Cardiology-03-Heart-Failure-0159-to-0179.pdf\n```\n\nIn the index, keep the original chapter grouping but list child chunks underneath it:\n\n```markdown\n- **04 - Cardiology** (Pages 120-240)\n  - Summary: Covers major cardiovascular disorders, diagnostics, and management.\n  - Chunks:\n    - **04.01 - Overview** (Pages 120-138)\n    - **04.02 - Arrhythmias** (Pages 139-158)\n    - **04.03 - Heart Failure** (Pages 159-179)\n```\n\nFor AI readability, avoid chunks over `30 pages` unless the pages are sparse. Medical references are dense, so `10-20 pages` is usually the better default."
+    }
+  ]
+}

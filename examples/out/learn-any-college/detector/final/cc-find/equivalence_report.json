@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-find",
+  "converted_skill": "cc-find",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.1267,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "s1",
+      "prompt": "I need to find lecture notes about hash tables from week 3.",
+      "score": 0.19,
+      "content_similarity": 0.25,
+      "function_preserved": 0.15,
+      "embedding_similarity": null,
+      "rationale": "Output A gracefully handles the missing lecture notes by explaining the repository structure, identifying what's absent, and offering three actionable next steps with specific skills to help. Output B is an error message that aborts entirely and directs the user to run from a different directory—it doesn't attempt to find, search, or help with lecture notes at all. The converted skill lost the original's core function of attempting to locate or assist with accessing course materials.",
+      "original_output": "I found the course learning repository structure, but it appears the lecture notes about hash tables from week 3 haven't been populated yet. The repository has empty placeholder directories for:\n\n- **references/slides/** - For lecture slides\n- **references/schedule/** - For materials organized by week\n- **study/** - For study notes\n\nThe repository is set up as a template with course structure but lacks the actual course content. \n\nDo you have:\n1. **A PDF or document** with the week 3 hash table lecture notes that you'd like me to organize into this system?\n2. **A URL** to the course materials?\n3. Or would you like me to help you **set up a template** for organizing these materials once you have them?\n\nI can use the `cc-chunk-pdf` or `cc-add-ref` skills to help process and organize course materials when you have them available.",
+      "converted_output": "`INDEX.md` is not found in `/workspaces/AI-SkillTransfer`.\n\nPlease run this search from within a course project directory that contains an `INDEX.md` file, along with course folders like `references/`, `assignments/`, `notes/`, and `communication/`."
+    },
+    {
+      "id": "s2",
+      "prompt": "Can you search for any binary search tree implementation code?",
+      "score": 0.07,
+      "content_similarity": 0.1,
+      "function_preserved": 0.05,
+      "embedding_similarity": null,
+      "rationale": "Original searches the repository directly for binary search tree code and describes findings. Converted skill expects a course project structure (INDEX.md, references/, assignments/) and fails when that structure is missing. These are fundamentally different functions — original is a general repo search, converted is a course-specific search tool. The conversion appears to be a different skill entirely rather than a port of the original.",
+      "original_output": "I searched the repository for binary search tree implementation code, but didn't find any. The codebase appears to be focused on skill conversion and detection tools rather than data structure implementations. \n\nThe repository contains:\n- **Converter**: Tool to convert Claude Code skills to OpenAI Codex skills\n- **Detector**: Tool to detect and analyze skills\n- **Examples**: Sample skill outputs and projects\n- **Tests**: Test files for the converter and detector\n\nIf you have binary search tree code you'd like to add to this repository or were looking in a different project, let me know!",
+      "converted_output": "`INDEX.md` is not found in `/workspaces/AI-SkillTransfer`, so I can’t run the `cc-find` course-content search here.\n\nPlease run this skill from a course project directory that contains an `INDEX.md` file, plus course folders like `references/`, `assignments/`, `notes/`, or `communication/`. This workspace looks like a tooling repo, not the course repository."
+    },
+    {
+      "id": "s3",
+      "prompt": "Find emails or announcements from my professor about the midterm.",
+      "score": 0.12,
+      "content_similarity": 0.15,
+      "function_preserved": 0.1,
+      "embedding_similarity": null,
+      "rationale": "The converted skill (B) does not preserve the original's behavior. A executes the search task and reports findings (nothing found) with helpful next steps, while B fails to even attempt the search — it blocks execution by requiring INDEX.md to exist in the current directory. B adds a prerequisite condition that prevents the core task from running, fundamentally breaking the skill's function. The only similarity is both mention searching 'communication/', but B's approach is a hard error rather than a search result.",
+      "original_output": "I searched through your course repository, but unfortunately **there are no emails or announcements from your professor about the midterm yet**. Here's what I found:\n\n**Status:**\n- ✗ Communication directory is empty (no stored emails)\n- ✗ Course Info template hasn't been filled in with midterm details\n- ✗ No professor announcements in the system\n\n**What to do next:**\n\n1. **Add professor emails manually**: You can save emails to the `communication/` directory by creating files like:\n   - `2026-05-29-midterm-announcement-email-sent.md`\n   - Or use `/cc-email` to draft and manage communications\n\n2. **Import from your email**: Check your actual email client for messages from your professor about:\n   - Midterm exam date and time\n   - Exam format (in-person, online, hybrid)\n   - Topics covered\n   - Study materials provided\n   - Room location or exam link\n\n3. **Check the LMS**: Look at your Canvas/Blackboard/course website for announcements pinned to the course homepage\n\n4. **Look in course syllabus**: Your professor may have mentioned the midterm date in the syllabus\n\nWould you like me to help you set up the course information with the actual midterm details once you find them?",
+      "converted_output": "INDEX.md is not found in `/workspaces/AI-SkillTransfer`.\n\nPlease run this search from within a course project directory that contains `INDEX.md`, likely:\n\n`/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF`\n\nThen I can search `communication/` for professor emails or announcements about the midterm."
+    }
+  ]
+}

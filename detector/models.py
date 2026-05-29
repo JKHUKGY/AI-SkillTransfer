@@ -135,6 +135,12 @@ class DetectionReport:
             f"**Verdict: {self.verdict}**  (aggregate {self.aggregate_score:.3f} vs threshold {self.threshold:.2f})",
             "",
             f"- Mode: {'mock (offline)' if self.mock else 'behavioral (live models)'}",
+            *(
+                ["- ⚠️ Mock mode is a crude token-overlap proxy for plumbing only — not a real "
+                 "verdict. Reworded conversions score low. Use live models for a real result."]
+                if self.mock
+                else []
+            ),
             f"- Original run on: `{self.claude_model}` (Anthropic)",
             f"- Converted run on: `{self.openai_model}` (OpenAI)",
             f"- Judge: `{self.judge_model}`",

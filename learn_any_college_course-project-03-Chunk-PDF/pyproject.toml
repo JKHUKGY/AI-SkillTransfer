@@ -1,0 +1,19 @@
+[project]
+name = "learn_any_college_course"
+version = "0.1.1"
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "pypdf>=6.8.0,<7.0.0",
+    "reportlab>=4.4.10,<5.0.0",
+    "markitdown>=0.1.5,<1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["learn_any_college_course*"]
+exclude = [
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"

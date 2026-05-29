@@ -1,0 +1,82 @@
+{
+  "skill_name": "codebase-reporter",
+  "target_layout": "result/\n  .agents/\n    skills/\n      code-review-teacher/\n        SKILL.md\n      codebase-reporter/\n        SKILL.md\n      project-auditor/\n        SKILL.md\n      session-manager/\n        SKILL.md\n  .codex/\n    agents/\n      audit_worker.toml\n      code_analyst.toml\n      code_fixer.toml\n      doc_researcher.toml\n      test_runner.toml\n  CONVERSION_REPORT.md\n  conversion_report.json\n  detector/\n    code-review-teacher/\n      equivalence_report.json\n      equivalence_report.md\n  skills/\n    cc-add-ref/\n      SKILL.md\n    cc-add-ref-cn/\n      SKILL.md\n    cc-chunk-pdf/\n      SKILL.md\n      scripts/\n        index_pdf.py\n        split_pdf.py\n    cc-chunk-pdf-cn/\n      SKILL.md\n      scripts/\n        index_pdf.py\n        split_pdf.py\n    cc-email/\n      SKILL.md\n    cc-extract-to-md/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-find/\n      SKILL.md\n    cc-find-assignments/\n      SKILL.md\n    cc-find-assignments-cn/\n      SKILL.md\n    cc-find-cn/\n      SKILL.md\n    cc-find-communication/\n      SKILL.md\n    cc-find-communication-cn/\n      SKILL.md\n    cc-find-notes/\n      SKILL.md\n    cc-find-notes-cn/\n      SKILL.md\n    cc-find-references/\n      SKILL.md\n    cc-find-references-cn/\n      SKILL.md\n    cc-office-hour/\n      SKILL.md\n    cc-phone/\n      SKILL.md\n    cc-rebuild-index/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study/\n      SKILL.md\n    cc-study-back/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-back-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-cn/\n      SKILL.md\n    cc-study-example/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-example-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-next/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-next-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-note/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-note-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-quiz/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-quiz-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-source/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-study-source-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-translate-to-cn/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-translate-to-es/\n      SKILL.md\n      agents/\n        openai.yaml\n    cc-update-course-info/\n      SKILL.md\n    cc-update-course-info-cn/\n      SKILL.md\n    docx/\n      LICENSE.txt\n      SKILL.md\n      scripts/\n        __init__.py\n        accept_changes.py\n        comment.py\n        office/\n          helpers/\n            __init__.py\n            merge_runs.py\n            simplify_redlines.py\n          pack.py\n          schemas/\n            ISO-IEC29500-4_2016/\n              dml-chart.xsd\n              dml-chartDrawing.xsd\n              dml-diagram.xsd\n              dml-lockedCanvas.xsd\n              dml-main.xsd\n              dml-picture.xsd\n              dml-spreadsheetDrawing.xsd\n              dml-wordprocessingDrawing.xsd\n              pml.xsd\n              shared-additionalCharacteristics.xsd\n              shared-bibliography.xsd\n              shared-commonSimpleTypes.xsd\n              shared-customXmlDataProperties.xsd\n              shared-customXmlSchemaProperties.xsd\n              shared-documentPropertiesCustom.xsd\n              shared-documentPropertiesExtended.xsd\n              shared-documentPropertiesVariantTypes.xsd\n              shared-math.xsd\n              shared-relationshipReference.xsd\n              sml.xsd\n              vml-main.xsd\n              vml-officeDrawing.xsd\n              vml-presentationDrawing.xsd\n              vml-spreadsheetDrawing.xsd\n              vml-wordprocessingDrawing.xsd\n              wml.xsd\n              xml.xsd\n            ecma/\n              fouth-edition/\n                opc-contentTypes.xsd\n                opc-coreProperties.xsd\n                opc-digSig.xsd\n                opc-relationships.xsd\n            mce/\n              mc.xsd\n            microsoft/\n              wml-2010.xsd\n              wml-2012.xsd\n              wml-2018.xsd\n              wml-cex-2018.xsd\n              wml-cid-2016.xsd\n              wml-sdtdatahash-2020.xsd\n              wml-symex-2015.xsd\n          soffice.py\n          unpack.py\n          validate.py\n          validators/\n            __init__.py\n            base.py\n            docx.py\n            pptx.py\n            redlining.py\n        templates/\n          comments.xml\n          commentsExtended.xml\n          commentsExtensible.xml\n          commentsIds.xml\n          people.xml\n    pdf/\n      LICENSE.txt\n      SKILL.md\n      forms.md\n      reference.md\n      scripts/\n        check_bounding_boxes.py\n        check_fillable_fields.py\n        convert_pdf_to_images.py\n        create_validation_image.py\n        extract_form_field_info.py\n        extract_form_structure.py\n        fill_fillable_fields.py\n        fill_pdf_form_with_annotations.py\n    pptx/\n      LICENSE.txt\n      SKILL.md\n      editing.md\n      pptxgenjs.md\n      scripts/\n        __init__.py\n        add_slide.py\n        clean.py\n        office/\n          helpers/\n            __init__.py\n            merge_runs.py\n            simplify_redlines.py\n          pack.py\n          schemas/\n            ISO-IEC29500-4_2016/\n              dml-chart.xsd\n              dml-chartDrawing.xsd\n              dml-diagram.xsd\n              dml-lockedCanvas.xsd\n              dml-main.xsd\n              dml-picture.xsd\n              dml-spreadsheetDrawing.xsd\n              dml-wordprocessingDrawing.xsd\n              pml.xsd\n              shared-additionalCharacteristics.xsd\n              shared-bibliography.xsd\n              shared-commonSimpleTypes.xsd\n              shared-customXmlDataProperties.xsd\n              shared-customXmlSchemaProperties.xsd\n              shared-documentPropertiesCustom.xsd\n              shared-documentPropertiesExtended.xsd\n              shared-documentPropertiesVariantTypes.xsd\n              shared-math.xsd\n              shared-relationshipReference.xsd\n              sml.xsd\n              vml-main.xsd\n              vml-officeDrawing.xsd\n              vml-presentationDrawing.xsd\n              vml-spreadsheetDrawing.xsd\n              vml-wordprocessingDrawing.xsd\n              wml.xsd\n              xml.xsd\n            ecma/\n              fouth-edition/\n                opc-contentTypes.xsd\n                opc-coreProperties.xsd\n                opc-digSig.xsd\n                opc-relationships.xsd\n            mce/\n              mc.xsd\n            microsoft/\n              wml-2010.xsd\n              wml-2012.xsd\n              wml-2018.xsd\n              wml-cex-2018.xsd\n              wml-cid-2016.xsd\n              wml-sdtdatahash-2020.xsd\n              wml-symex-2015.xsd\n          soffice.py\n          unpack.py\n          validate.py\n          validators/\n            __init__.py\n            base.py\n            docx.py\n            pptx.py\n            redlining.py\n        thumbnail.py\n    write-subagent/\n      SKILL.md\n      references/\n        create-custom-subagents.md",
+  "offline": true,
+  "body_rewritten": false,
+  "mapped": [
+    {
+      "from": "name",
+      "to": "SKILL.md name",
+      "note": "normalized to `codebase-reporter`"
+    },
+    {
+      "from": "description",
+      "to": "SKILL.md description",
+      "note": "kept"
+    },
+    {
+      "from": "user-invocable",
+      "to": "SKILL.md metadata",
+      "note": "Codex has no hide-from-menu flag; recorded in metadata"
+    }
+  ],
+  "stripped": [
+    {
+      "field": "shell",
+      "note": "only relevant to Claude !`cmd` preprocessing; handled in body rewrite."
+    }
+  ],
+  "warnings": [
+    "`paths` (glob auto-activation) has no Codex equivalent; recorded in metadata.",
+    "Offline mode: body left verbatim. Claude-only syntax was detected (see report) and NOT rewritten — run without --offline to translate it.",
+    "agent `audit-worker` model `sonnet` mapped to `gpt-5.5` (adjust to your available Codex models).",
+    "agent `audit-worker` tool/permission settings (tools/disallowedTools/permissionMode=readonly) don't map 1:1; review sandbox_mode and Codex config.toml approval/sandbox policy.",
+    "agent `code-analyst` model `sonnet` mapped to `gpt-5.5` (adjust to your available Codex models).",
+    "agent `code-analyst` tool/permission settings (tools/disallowedTools/permissionMode=readonly) don't map 1:1; review sandbox_mode and Codex config.toml approval/sandbox policy.",
+    "agent `code-fixer` model `opus` mapped to `gpt-5.5` (adjust to your available Codex models).",
+    "agent `code-fixer` tool/permission settings (tools/disallowedTools/permissionMode=n/a) don't map 1:1; review sandbox_mode and Codex config.toml approval/sandbox policy.",
+    "agent `doc-researcher` model `haiku` mapped to `gpt-5.5` (adjust to your available Codex models).",
+    "agent `doc-researcher` tool/permission settings (tools/disallowedTools/permissionMode=readonly) don't map 1:1; review sandbox_mode and Codex config.toml approval/sandbox policy.",
+    "agent `test-runner` model `sonnet` mapped to `gpt-5.5` (adjust to your available Codex models).",
+    "agent `test-runner` tool/permission settings (tools/disallowedTools/permissionMode=bypasspermissions) don't map 1:1; review sandbox_mode and Codex config.toml approval/sandbox policy."
+  ],
+  "subagents": [
+    {
+      "codex_name": "audit_worker",
+      "source": ".claude/agents/audit-worker.md",
+      "note": "written to .codex/agents/audit_worker.toml"
+    },
+    {
+      "codex_name": "code_analyst",
+      "source": ".claude/agents/code-analyst.md",
+      "note": "written to .codex/agents/code_analyst.toml"
+    },
+    {
+      "codex_name": "code_fixer",
+      "source": ".claude/agents/code-fixer.md",
+      "note": "written to .codex/agents/code_fixer.toml"
+    },
+    {
+      "codex_name": "doc_researcher",
+      "source": ".claude/agents/doc-researcher.md",
+      "note": "written to .codex/agents/doc_researcher.toml"
+    },
+    {
+      "codex_name": "test_runner",
+      "source": ".claude/agents/test-runner.md",
+      "note": "written to .codex/agents/test_runner.toml"
+    }
+  ],
+  "detected_syntax": {
+    "dynamic_injection_inline": [
+      "!`git log --oneline -10 2>/dev/null || ech`",
+      "!`find . -name \"*.py\" -o -name \"*.ts\" -o -`",
+      "!`grep -rn \"TODO\\|FIXME\\|HACK\\|XXX\" --incl`"
+    ],
+    "dynamic_injection_block": [],
+    "arguments_all": [],
+    "arguments_indexed": [],
+    "arguments_named_or_env": [],
+    "ultrathink": []
+  }
+}

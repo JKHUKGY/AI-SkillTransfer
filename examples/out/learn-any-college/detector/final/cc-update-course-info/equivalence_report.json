@@ -1,0 +1,48 @@
+{
+  "original_skill": "cc-update-course-info",
+  "converted_skill": "cc-update-course-info",
+  "mock": false,
+  "threshold": 0.75,
+  "models": {
+    "claude": "claude-haiku-4-5-20251001",
+    "openai": "",
+    "judge": "claude-haiku-4-5-20251001"
+  },
+  "aggregate_score": 0.3373,
+  "verdict": "FAIL",
+  "scenarios": [
+    {
+      "id": "s1",
+      "prompt": "I just got the updated course syllabus. Please update COURSE_INFO.md with the new schedule and professor office hours listed below: Prof. Smith, MWF 2-3pm, syllabus shows midterm on week 8.",
+      "score": 0.33,
+      "content_similarity": 0.3,
+      "function_preserved": 0.35,
+      "embedding_similarity": null,
+      "rationale": "A takes a cautious approach: recognizes the file doesn't exist, asks the user for the full syllabus in multiple formats, and only offers to create a partial starter. B takes a direct approach: accepts the provided information (Prof. Smith, office hours, Week 8 midterm) and immediately updates the file with a completed entry including timestamps. The original skill's core function is 'request full requirements before proceeding', while the converted skill's function is 'fulfill the request using provided data'. This is a fundamental behavioral shift—A defers action pending more info; B completes the action. While B better serves the user's explicit request to 'update COURSE_INFO.md', it does not preserve A's cautious, requirements-gathering methodology.",
+      "original_output": "The file doesn't exist yet. I can create it with the information you provided, but to give you a complete course information reference, I'd need the full syllabus. \n\nCould you provide the syllabus in one of these ways?\n- **URL** to the syllabus page\n- **Paste the syllabus text** directly\n- **File path** to a local syllabus document (PDF, Word, or text)\n\nIn the meantime, I can create a starter COURSE_INFO.md with what you've told me (Prof. Smith's office hours and the Week 8 midterm date), then fill in the rest when you share the full syllabus.",
+      "converted_output": "Updated [COURSE_INFO.md](/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF/COURSE_INFO.md) with:\n\n- Prof. Smith as professor\n- Office hours: MWF 2-3pm\n- Midterm moved to Week 8 in the outline, milestones, and key dates\n- Source/last-updated timestamps set to 2026-05-29\n\nNote: `COURSE_INFO.md` is currently untracked in git, so `git diff` does not show it as a tracked modification."
+    },
+    {
+      "id": "s2",
+      "prompt": "My course info needs updating. The TA changed to Alex Chen and office hours are now Tuesdays 4-6pm.",
+      "score": 0.112,
+      "content_similarity": 0.1,
+      "function_preserved": 0.12,
+      "embedding_similarity": null,
+      "rationale": "The original skill acknowledges it lacks course-info capability and requests clarification (course name, code, professor, schedule). The converted skill directly updates COURSE_INFO.md with the provided data (TA name, office hours, timestamp). While B more effectively solves the user's stated problem, these are opposite approaches—A gathers context before acting; B executes immediately. A's core process (ask-then-confirm) is not preserved; B's process (assume and update) is entirely different. The function of updating course info is attempted in both, but A defers it pending additional input while B completes it, so they're fundamentally misaligned in execution strategy.",
+      "original_output": "I don't have the course info skill available in this environment. Let me create the COURSE_INFO.md file directly with your TA update.\n\nTo make this accurate, I need a bit more context:\n- **What's the course name and code?**\n- **Who's the professor?**\n- **When is the course held?**\n\nOr if you have a syllabus URL or file, I can extract the full course information and add Alex Chen's office hours (Tuesdays 4-6pm). What would be easiest for you?",
+      "converted_output": "Updated [COURSE_INFO.md](/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF/COURSE_INFO.md:62):\n\n- TA 1 is now `Alex Chen`\n- TA office hours are now `Tuesdays 4-6pm`\n- Added a `2026-05-29` source log entry for the user-provided update\n\nNote: the course project directory is currently untracked in git, so `git diff` does not show this file."
+    },
+    {
+      "id": "s3",
+      "prompt": "Update the course information: the final exam is now on December 15th, not December 12th.",
+      "score": 0.57,
+      "content_similarity": 0.15,
+      "function_preserved": 0.85,
+      "embedding_similarity": null,
+      "rationale": "A asks for permission but doesn't perform the update; B actually updates the file and confirms specific changes (exam date in course outline and key dates, plus documentation). The core function—updating the exam date from December 12 to December 15—is preserved and more completely executed in B, despite the different interaction model (no permission-asking in the converted version). Platform differences between Claude Code and Codex mean B's approach is appropriate for its target, even though the interaction pattern differs from A.",
+      "original_output": "I need permission to create the COURSE_INFO.md file. Please approve the write operation to create the file with the final exam date of December 15th.",
+      "converted_output": "Updated [COURSE_INFO.md](/workspaces/AI-SkillTransfer/learn_any_college_course-project-03-Chunk-PDF/COURSE_INFO.md:45).\n\nFinal exam is now listed as `December 15` in both:\n- Course Outline milestones\n- Key Dates\n\nI also added a source-log note documenting the correction from December 12 to December 15."
+    }
+  ]
+}
